@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabeel Muneer — AI Engineer & Platform Architect</title>
+<meta name="description" content="Nabeel Muneer builds the scaffolding that lets AI agents and 100K-user systems ship safely. 14+ years. Dubai. Event-driven platforms, agentic SDLC, GCC-scale logistics.">
+<meta property="og:title" content="Nabeel Muneer — AI Engineer & Platform Architect">
+<meta property="og:description" content="Context is the craft. 5K→100K concurrent users, 25–50K orders/day at 99.9% SLA, and an operating system for AI-assisted delivery.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Albert+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   NABEEL MUNEER — PORTFOLIO AS A CONTEXT WINDOW
+   Type system encodes the thesis:
+     mono  = the agent        (IBM Plex Mono)
+     serif = human judgment   (Newsreader)
+     sans  = the architect    (Chakra Petch display / Albert Sans body)
+   ============================================================ */
+:root{
+  --void:#0A0E14;          /* deep blue-black shell */
+  --void-2:#0D1320;
+  --panel:#101723;         /* raised instrument panels */
+  --panel-2:#141C2B;
+  --line:rgba(150,172,200,.14);
+  --line-strong:rgba(150,172,200,.26);
+  --bone:#E9E4D8;          /* warm sand-cast text, never pure white */
+  --dim:#8C97A9;
+  --faint:#5A6577;
+  --amber:#F2A33C;         /* signal: live / attention (desert sodium) */
+  --amber-soft:rgba(242,163,60,.13);
+  --teal:#4FC4AE;          /* signal: verified / pass */
+  --teal-soft:rgba(79,196,174,.12);
+  --red:#E36C5B;
+  --paper:#EDE7D9;         /* the human document */
+  --paper-2:#E4DDCC;
+  --paper-ink:#1C212B;
+  --paper-dim:#5C6370;
+  --paper-line:rgba(28,33,43,.16);
+  --display:'Chakra Petch',system-ui,sans-serif;
+  --body:'Albert Sans',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono','SF Mono',Consolas,monospace;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --max:1180px;
+  --gut:clamp(20px,4vw,48px);
+  --r:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{
+  background:var(--void);
+  color:var(--bone);
+  font-family:var(--body);
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--amber);color:var(--void)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:var(--mono)}
+
+/* faint blueprint grid on the shell */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:72px 72px;opacity:.55;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 0%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 0%,transparent 75%);
+}
+main,header.status,footer{position:relative;z-index:1}
+
+/* ---------- status bar ---------- */
+.status{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:color-mix(in srgb,var(--void) 86%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);
+}
+.status .wrap{display:flex;align-items:center;gap:22px;height:46px}
+.status .sid{color:var(--bone);font-weight:600}
+.status .sep{color:var(--faint)}
+.status .grow{flex:1}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:7px;vertical-align:1px;animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,163,60,.5)}50%{box-shadow:0 0 0 6px rgba(242,163,60,0)}}
+.status a{color:var(--dim);text-decoration:none;transition:color .15s}
+.status a:hover{color:var(--amber)}
+.hide-s{display:initial}
+@media(max-width:760px){.hide-s{display:none}.status .wrap{gap:14px}}
+
+/* ---------- section scaffolding ---------- */
+section{padding:clamp(72px,11vh,128px) 0}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--amber);
+  display:flex;align-items:center;gap:14px;margin-bottom:22px;text-transform:uppercase;
+}
+.eyebrow::after{content:"";height:1px;flex:1;background:var(--line-strong)}
+.eyebrow .idx{color:var(--faint)}
+h2{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(30px,4.6vw,52px);line-height:1.06;letter-spacing:-.01em;
+  margin-bottom:14px;text-wrap:balance;
+}
+.lede{color:var(--dim);max-width:62ch;font-size:clamp(15px,1.5vw,17.5px)}
+.lede strong{color:var(--bone);font-weight:600}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(120px,18vh,190px) 0 clamp(48px,7vh,84px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(28px,5vw,72px);align-items:end}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+.hero .call{font-family:var(--mono);font-size:13px;color:var(--teal);margin-bottom:26px;letter-spacing:.02em}
+.hero .call .fn{color:var(--dim)}
+h1{
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(52px,9.2vw,116px);line-height:.94;letter-spacing:-.015em;
+}
+h1 .ln{display:block}
+h1 .ln-2{color:transparent;-webkit-text-stroke:1.5px var(--bone);text-stroke:1.5px var(--bone)}
+.hero .role{
+  margin-top:26px;font-size:clamp(16px,2vw,20px);color:var(--dim);max-width:46ch;line-height:1.55;
+}
+.hero .role b{color:var(--bone);font-weight:600}
+.hero .role .hl{color:var(--amber);font-weight:600}
+.hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{
+  font-family:var(--mono);font-size:13px;letter-spacing:.05em;text-decoration:none;
+  padding:13px 22px;border-radius:var(--r);border:1px solid var(--line-strong);
+  color:var(--bone);transition:.2s;display:inline-flex;align-items:center;gap:9px;background:transparent;cursor:pointer;
+}
+.btn:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-1px)}
+.btn.solid{background:var(--amber);border-color:var(--amber);color:#15110A;font-weight:600}
+.btn.solid:hover{background:#FFB658;color:#15110A;transform:translateY(-1px)}
+
+/* boot log */
+.boot{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.7);
+}
+.boot-head{
+  display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.08em;
+}
+.boot-head .lights{display:flex;gap:6px}
+.boot-head .lights i{width:9px;height:9px;border-radius:50%;background:var(--faint);opacity:.5}
+.boot-head .lights i:first-child{background:var(--red);opacity:.8}
+.boot-head .lights i:nth-child(2){background:var(--amber);opacity:.8}
+.boot-head .lights i:last-child{background:var(--teal);opacity:.8}
+.boot-body{padding:18px 18px 20px;font-family:var(--mono);font-size:12px;line-height:1.7;min-height:268px;display:flex;flex-direction:column;gap:9px}
+.boot-line{opacity:0;display:flex;gap:10px;align-items:baseline}
+.boot-line .key{color:var(--bone);flex:none;min-width:138px}
+.boot-line .val{color:var(--dim);flex:1}
+.boot-line .ok{flex:none}
+.boot-line.show{opacity:1}
+.boot-line .ok{color:var(--teal)}
+.boot-line .key{color:var(--bone)}
+.boot-line .val{color:var(--dim)}
+.boot-line .sum{color:var(--amber)}
+.caret{display:inline-block;width:8px;height:15px;background:var(--amber);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- gates ticker ---------- */
+.gates{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--void-2);overflow:hidden;padding:15px 0}
+.gates-track{display:flex;gap:54px;width:max-content;animation:tick 38s linear infinite}
+.gates:hover .gates-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.gate{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--dim);white-space:nowrap;text-transform:uppercase}
+.gate b{color:var(--bone);font-weight:600}
+.gate .pass{color:var(--teal)}
+@media (prefers-reduced-motion:reduce){.gates-track{animation:none;flex-wrap:wrap;width:auto;padding:0 var(--gut)}}
+
+/* ---------- WIP session cards ---------- */
+.sessions{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px}
+@media(max-width:920px){.sessions{grid-template-columns:1fr}}
+.session{
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--line);border-radius:12px;padding:26px 26px 24px;
+  display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden;
+  transition:border-color .25s,transform .25s;
+}
+.session:hover{border-color:var(--line-strong);transform:translateY(-3px)}
+.session::after{content:"";position:absolute;top:0;left:26px;right:26px;height:1px;background:linear-gradient(90deg,transparent,var(--amber),transparent);opacity:.55}
+.s-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.s-name{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--bone)}
+.s-name .tilde{color:var(--faint);font-weight:400}
+.badge{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 9px;border-radius:4px;border:1px solid var(--line-strong);color:var(--dim);
+}
+.badge.live{border-color:rgba(242,163,60,.5);color:var(--amber);background:var(--amber-soft)}
+.badge.pub{border-color:rgba(79,196,174,.45);color:var(--teal);background:var(--teal-soft)}
+.s-desc{color:var(--dim);font-size:14.5px;line-height:1.62}
+.s-desc b{color:var(--bone);font-weight:600}
+.pipe{display:flex;gap:6px;margin-top:2px}
+.ph{flex:1;text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:7px 2px;border:1px solid var(--line);border-radius:4px;position:relative}
+.ph.done{color:var(--teal);border-color:rgba(79,196,174,.4);background:var(--teal-soft)}
+.ph.now{color:var(--amber);border-color:rgba(242,163,60,.55);background:var(--amber-soft)}
+.ph.now::after{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--amber);animation:pulse 1.8s infinite}
+.s-meta{display:flex;gap:18px;font-family:var(--mono);font-size:11px;color:var(--faint);flex-wrap:wrap;margin-top:auto}
+.s-meta span b{color:var(--dim);font-weight:500}
+.s-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px;gap:10px;flex-wrap:wrap}
+.s-link{font-family:var(--mono);font-size:12px;color:var(--bone);text-decoration:none;letter-spacing:.04em;transition:color .15s}
+.s-link:hover{color:var(--amber)}
+.s-link .ar{display:inline-block;transition:transform .2s}
+.s-link:hover .ar{transform:translate(3px,-3px)}
+.session.minor{grid-column:1 / -1;flex-direction:row;align-items:center;gap:26px;padding:20px 26px}
+.session.minor .s-desc{margin:0}
+@media(max-width:760px){.session.minor{flex-direction:column;align-items:flex-start;gap:14px}}
+
+/* ---------- shipped products ---------- */
+.ships{display:flex;flex-direction:column;gap:clamp(48px,8vh,90px);margin-top:54px}
+.ship{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(26px,4.5vw,60px);align-items:center}
+.ship:nth-child(even){direction:rtl}
+.ship:nth-child(even)>*{direction:ltr}
+@media(max-width:920px){.ship,.ship:nth-child(even){grid-template-columns:1fr;direction:ltr}}
+.ship-info .num{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.14em;margin-bottom:12px}
+.ship-info h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,34px);letter-spacing:-.01em;margin-bottom:6px}
+.ship-info .role-line{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.ship-info p{color:var(--dim);font-size:15px;max-width:52ch}
+.ship-stats{display:flex;gap:26px;margin:22px 0 24px;flex-wrap:wrap}
+.ship-stats .st b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(20px,2.2vw,26px);color:var(--bone);line-height:1.1}
+.ship-stats .st span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.ship-links{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px}
+.ship-links a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:.15s}
+.ship-links a:hover{color:var(--amber);border-color:var(--amber)}
+
+/* browser-frame reconstruction shells */
+.frame{
+  border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;
+  background:var(--panel);box-shadow:0 36px 70px -34px rgba(0,0,0,.75);
+  transition:transform .35s ease;
+}
+.ship:hover .frame{transform:translateY(-4px)}
+.frame-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--panel-2);border-bottom:1px solid var(--line)}
+.frame-bar .lights{display:flex;gap:6px}
+.frame-bar .lights i{width:9px;height:9px;border-radius:50%}
+.frame-bar .lights i:nth-child(1){background:#D96A5B}
+.frame-bar .lights i:nth-child(2){background:#E2A93F}
+.frame-bar .lights i:nth-child(3){background:#5DB98A}
+.frame-bar .url{flex:1;font-family:var(--mono);font-size:11px;color:var(--dim);background:var(--void);border:1px solid var(--line);border-radius:5px;padding:5px 11px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame-bar .url .lock{color:var(--teal)}
+.frame-bar .cache{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;white-space:nowrap}
+.shot{position:relative;min-height:300px;padding:0;font-family:var(--body)}
+.recon-note{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:rgba(255,255,255,.4);text-transform:uppercase;z-index:5}
+
+/* — CricInGif reconstruction — */
+.cig{background:#0E1A12;color:#E8F2E8;padding:18px;min-height:300px}
+.cig-nav{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.cig-logo{font-family:var(--display);font-weight:700;font-size:15px;color:#fff}
+.cig-logo span{color:#4ADE80}
+.cig-tabs{display:flex;gap:12px;font-family:var(--mono);font-size:10px;color:#7BA88A;letter-spacing:.08em}
+.cig-tabs b{color:#4ADE80;font-weight:500}
+.cig-live{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#FF6B6B;display:flex;align-items:center;gap:6px}
+.cig-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#FF6B6B;animation:pulse 1.4s infinite}
+.cig-match{background:#13241A;border:1px solid rgba(74,222,128,.18);border-radius:9px;padding:16px}
+.cig-row{display:flex;justify-content:space-between;align-items:center}
+.cig-team{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.cig-flag{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:9px;font-weight:600}
+.cig-score{font-family:var(--display);font-weight:700;font-size:21px}
+.cig-score small{font-size:11px;color:#7BA88A;font-weight:500;font-family:var(--mono)}
+.cig-status{font-family:var(--mono);font-size:10px;color:#9DC4AA;margin:12px 0;padding:8px 10px;background:rgba(74,222,128,.07);border-radius:5px}
+.cig-balls{display:flex;gap:7px;align-items:center}
+.cig-balls i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:600;background:#1C3326;color:#9DC4AA;font-style:normal}
+.cig-balls i.four{background:#2563EB;color:#fff}
+.cig-balls i.six{background:#7C3AED;color:#fff}
+.cig-balls i.w{background:#DC2626;color:#fff}
+.cig-balls i.cur{outline:2px solid #4ADE80;outline-offset:2px}
+.cig-clip{margin-top:14px;display:flex;align-items:center;gap:11px;background:#13241A;border:1px solid rgba(74,222,128,.18);border-radius:8px;padding:10px 12px}
+.cig-play{width:30px;height:30px;border-radius:6px;background:#4ADE80;display:grid;place-items:center;color:#0E1A12;font-size:11px;flex:none}
+.cig-clip .t{font-size:11.5px;font-weight:600}
+.cig-clip .s{font-family:var(--mono);font-size:9.5px;color:#7BA88A}
+
+/* — Superfandom reconstruction — */
+.sfd{background:linear-gradient(160deg,#16101F 0%,#1E1228 55%,#241430 100%);color:#F2EAFB;padding:18px;min-height:300px}
+.sfd-nav{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sfd-logo{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.02em}
+.sfd-logo span{color:#F7931A}
+.sfd-pill{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;border:1px solid rgba(247,147,26,.45);color:#F7931A;border-radius:999px;padding:4px 11px}
+.sfd-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+@media(max-width:480px){.sfd-grid{grid-template-columns:1fr}}
+.sfd-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px;backdrop-filter:blur(4px)}
+.sfd-avatar{width:38px;height:38px;border-radius:50%;background:conic-gradient(from 200deg,#F7931A,#C26BF0,#5A8CF0,#F7931A);margin-bottom:10px;border:2px solid rgba(255,255,255,.25)}
+.sfd-card .nm{font-weight:600;font-size:13.5px}
+.sfd-card .hd{font-family:var(--mono);font-size:9.5px;color:#B9A5D6;margin:2px 0 10px;letter-spacing:.04em}
+.sfd-exp{font-size:11.5px;line-height:1.5;color:#D9CCEB;border-left:2px solid #F7931A;padding-left:10px;margin-bottom:12px}
+.sfd-buy{display:flex;justify-content:space-between;align-items:center}
+.sfd-price{font-family:var(--mono);font-size:12px;color:#F7931A;font-weight:600}
+.sfd-btn{font-family:var(--mono);font-size:10px;background:#F7931A;color:#16101F;font-weight:600;border-radius:6px;padding:7px 13px;letter-spacing:.06em}
+.sfd-side{display:flex;flex-direction:column;gap:10px}
+.sfd-mini{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:11px 12px}
+.sfd-mini .k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#B9A5D6;text-transform:uppercase}
+.sfd-mini .v{font-weight:600;font-size:13px;margin-top:3px}
+.sfd-mini .v em{font-style:normal;color:#F7931A}
+.sfd-chain{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;color:#B9A5D6;margin-top:auto}
+.sfd-chain i{width:7px;height:7px;border-radius:50%;background:#F7931A;font-style:normal}
+
+/* — TheUpsideSpace reconstruction — */
+.tus{background:#F4F1EB;color:#15151A;padding:18px;min-height:300px}
+.tus-nav{display:flex;align-items:baseline;gap:16px;margin-bottom:16px;border-bottom:1px solid rgba(21,21,26,.14);padding-bottom:12px}
+.tus-logo{font-family:var(--serif);font-size:16px;font-weight:500;letter-spacing:.01em}
+.tus-logo b{font-weight:700;font-style:italic}
+.tus-tabs{margin-left:auto;display:flex;gap:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#84808F;text-transform:uppercase}
+.tus-tabs b{color:#15151A;font-weight:500}
+.tus-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:480px){.tus-gallery{grid-template-columns:repeat(2,1fr)}.tus-art:last-child{display:none}}
+.tus-art{background:#fff;border:1px solid rgba(21,21,26,.12);border-radius:7px;padding:9px;box-shadow:0 8px 22px -12px rgba(21,21,26,.25)}
+.tus-canvas{aspect-ratio:1;border-radius:4px;margin-bottom:9px}
+.tus-c1{background:radial-gradient(circle at 30% 25%,#E96A4C 0%,transparent 52%),radial-gradient(circle at 75% 70%,#2E5E4E 0%,transparent 55%),linear-gradient(140deg,#F3C53F,#D9542B)}
+.tus-c2{background:conic-gradient(from 130deg at 50% 42%,#1F3A5F,#3E7CB1,#C8DBEF,#E8B7C8,#1F3A5F)}
+.tus-c3{background:repeating-linear-gradient(45deg,#23202B 0 9px,#C0A062 9px 11px),linear-gradient(#23202B,#23202B)}
+.tus-art .ti{font-family:var(--serif);font-size:11.5px;font-weight:500;font-style:italic}
+.tus-art .au{font-family:var(--mono);font-size:8.5px;color:#84808F;letter-spacing:.06em;margin-top:2px;text-transform:uppercase}
+.tus-art .pr{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:7px;border-top:1px solid rgba(21,21,26,.1)}
+.tus-art .pr .eth{font-family:var(--mono);font-size:9.5px;font-weight:600}
+.tus-art .pr .bid{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:#fff;background:#15151A;border-radius:4px;padding:4px 8px;text-transform:uppercase}
+.tus-strip{margin-top:13px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#84808F;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.tus-strip::before,.tus-strip::after{content:"";height:1px;background:rgba(21,21,26,.18);flex:1}
+
+/* ---------- paper section (the craft) ---------- */
+.paper{
+  background:var(--paper);color:var(--paper-ink);position:relative;
+  padding:clamp(80px,12vh,150px) 0;
+}
+.paper::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--amber)}
+.paper .eyebrow{color:#A8631F}
+.paper .eyebrow::after{background:var(--paper-line)}
+.paper .eyebrow .idx{color:rgba(28,33,43,.4)}
+.paper h2{color:var(--paper-ink)}
+.paper-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(34px,5vw,76px);margin-top:34px}
+@media(max-width:920px){.paper-grid{grid-template-columns:1fr}}
+.craft{font-family:var(--serif);font-size:clamp(17px,1.9vw,20px);line-height:1.75;color:#2A2F3A}
+.craft p+p{margin-top:1.2em}
+.craft em{font-style:italic}
+.craft .drop{font-family:var(--display);font-weight:700;font-size:3.1em;float:left;line-height:.82;margin:6px 12px 0 0;color:var(--paper-ink)}
+.pullq{
+  margin:34px 0 0;padding:22px 26px;border-left:3px solid var(--amber);
+  font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,22px);line-height:1.55;color:var(--paper-ink);
+  background:var(--paper-2);border-radius:0 8px 8px 0;
+}
+.pullq cite{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--paper-dim);text-transform:uppercase}
+.spec{
+  background:#FBF8F1;border:1px solid var(--paper-line);border-radius:10px;
+  box-shadow:0 24px 50px -28px rgba(28,33,43,.35);overflow:hidden;
+  transform:rotate(.4deg);
+}
+.spec-head{padding:16px 22px;border-bottom:1px dashed var(--paper-line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.spec-head .t{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--paper-dim);text-transform:uppercase}
+.stamp{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  border:1.5px solid #2E7D5B;color:#2E7D5B;border-radius:4px;padding:4px 9px;transform:rotate(-2deg);font-weight:600;
+}
+.spec-body{padding:8px 22px 20px}
+.step{display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:baseline;padding:15px 0;border-bottom:1px solid rgba(28,33,43,.08)}
+.step:last-child{border-bottom:0}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--paper-dim)}
+.step .nm{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.01em}
+.step .ds{display:block;font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--paper-dim);margin-top:3px;line-height:1.5}
+.step .chk{font-family:var(--mono);font-size:11px;color:#2E7D5B;white-space:nowrap}
+.gaps{margin-top:20px;background:#FBF8F1;border:1px solid var(--paper-line);border-radius:10px;padding:18px 22px;transform:rotate(-.3deg)}
+.gaps .t{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#A8631F;margin-bottom:10px}
+.gaps li{list-style:none;font-size:12.5px;color:#3A4050;padding:6px 0;border-bottom:1px dashed rgba(28,33,43,.1);display:flex;gap:10px}
+.gaps li:last-child{border:0}
+.gaps li b{font-family:var(--mono);font-size:10px;color:var(--paper-dim);font-weight:500;flex:none;padding-top:2px}
+
+/* ---------- ledger ---------- */
+.ledger-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:46px}
+@media(max-width:920px){.ledger-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ledger-grid{grid-template-columns:1fr}}
+.cell{background:var(--panel);padding:26px 24px;transition:background .2s}
+.cell:hover{background:var(--panel-2)}
+.cell b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,36px);letter-spacing:-.01em;line-height:1.05}
+.cell b .u{color:var(--amber)}
+.cell span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;display:block;margin-top:9px;line-height:1.6}
+.stack{margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+@media(max-width:920px){.stack{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.stack{grid-template-columns:1fr}}
+.stack h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--amber);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.stack h4::after{content:"";height:1px;flex:1;background:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:6px 11px;transition:.15s;cursor:default}
+.chip:hover{color:var(--bone);border-color:var(--line-strong)}
+
+/* ---------- contact ---------- */
+.contact{text-align:left;border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(40px,7vw,84px)}
+.prompt{
+  font-family:var(--mono);font-size:clamp(13px,1.6vw,15px);color:var(--dim);
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:18px 22px;margin:30px 0 26px;max-width:640px;
+}
+.prompt .ps1{color:var(--teal)}
+.prompt .cmd{color:var(--bone)}
+.contact-cta{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:30px 0 38px;background:var(--void-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer p{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.04em;line-height:1.8}
+footer .colo{max-width:46ch}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--amber)}
+</style>
+</head>
+<body>
+
+<!-- ======================= STATUS BAR ======================= -->
+<header class="status">
+  <div class="wrap">
+    <span class="sid">nabeel.muneer</span>
+    <span class="sep hide-s">·</span>
+    <span class="hide-s">LOC&nbsp;DXB&nbsp;25.20N&nbsp;55.27E</span>
+    <span class="sep hide-s">·</span>
+    <span id="clock">--:--:-- GST</span>
+    <span class="grow"></span>
+    <a href="#work" class="hide-s">work</a>
+    <a href="#craft" class="hide-s">craft</a>
+    <a href="#contact"><span class="dot"></span>OPEN TO WORK</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="call"><span class="fn">context.load(</span>"nabeel_muneer"<span class="fn">)</span></p>
+      <h1>
+        <span class="ln">Nabeel</span>
+        <span class="ln ln-2">Muneer</span>
+      </h1>
+      <p class="role"><b>AI Engineer &amp; Platform Architect.</b> 14+ years building systems that hold under load — and, lately, the <span class="hl">scaffolding that lets AI agents ship production code safely</span>. Dubai, UAE.</p>
+      <div class="hero-cta">
+        <a class="btn solid" href="#work">Inspect the work ↓</a>
+        <a class="btn" href="https://www.linkedin.com/in/nabeelmuneer" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/nabqazi" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="boot" aria-label="Career context loading sequence">
+      <div class="boot-head">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span>session — curated context · signal &gt; noise</span>
+      </div>
+      <div class="boot-body" id="bootlog">
+        <div class="boot-line">▸ loading curated context …</div>
+        <div class="boot-line"><span class="ok">✓</span> <span class="key">identity.md</span> <span class="val">14 yrs · architect · Dubai</span></div>
+        <div class="boot-line"><span class="ok">✓</span> <span class="key">cricingif.story</span> <span class="val">first eng → CTO · 5K→100K conc/min</span></div>
+        <div class="boot-line"><span class="ok">✓</span> <span class="key">paynest.ledger</span> <span class="val">200K+ txns · AED 25M+</span></div>
+        <div class="boot-line"><span class="ok">✓</span> <span class="key">starlinks.platform</span> <span class="val">25–50K orders/day · 99.9% SLA</span></div>
+        <div class="boot-line"><span class="ok">✓</span> <span class="key">agentic.craft</span> <span class="val">spec → grill → plan → build → verify</span></div>
+        <div class="boot-line"><span class="sum">— context loaded · 38.2K tokens · noise removed</span></div>
+        <div class="boot-line"><span class="ok">READY</span> <span class="caret"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= GATES TICKER ======================= -->
+<div class="gates" aria-label="Verification gates">
+  <div class="gates-track" id="gatestrack">
+    <span class="gate">GATE&nbsp;01 — <b>100K+ concurrent users/min</b> @ 30ms <span class="pass">PASS ✓</span></span>
+    <span class="gate">GATE&nbsp;02 — <b>99.9% SLA</b> at 25–50K orders/day <span class="pass">PASS ✓</span></span>
+    <span class="gate">GATE&nbsp;03 — <b>cloud spend $35K → $5K</b>/season <span class="pass">PASS ✓</span></span>
+    <span class="gate">GATE&nbsp;04 — <b>AED 25M+</b> across 200K+ fintech txns <span class="pass">PASS ✓</span></span>
+    <span class="gate">GATE&nbsp;05 — <b>teams of 30+</b> across 5 countries <span class="pass">PASS ✓</span></span>
+    <span class="gate">GATE&nbsp;06 — <b>APICTA 2017</b> Best Startup, Pakistan <span class="pass">PASS ✓</span></span>
+  </div>
+</div>
+
+<!-- ======================= 01 · ACTIVE SESSIONS (WIP) ======================= -->
+<section id="work">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="idx">01</span> active sessions — work in progress</p>
+    <h2 class="rv">Two systems on the bench,<br>both past the planning gate.</h2>
+    <p class="lede rv">The repos below are <strong>private while in active build</strong> — access on request. Each runs the same loop I run with agents in production: <strong>spec → grill → plan → implement → verify</strong>.</p>
+
+    <div class="sessions">
+      <!-- agentic-sdlc -->
+      <article class="session rv">
+        <div class="s-top">
+          <span class="s-name"><span class="tilde">~/</span>agentic-sdlc</span>
+          <span class="badge live">● in build</span>
+        </div>
+        <p class="s-desc">An <b>operating system for AI-assisted delivery</b>. Reusable skills, anti-hallucination handoff tickets, gap registers with revisit triggers, and blocking human-in-the-loop review gates — extracted from real agent-driven production work, packaged so a team can adopt the discipline, not just the tool.</p>
+        <div class="pipe" aria-label="Pipeline phase: implement">
+          <span class="ph done">spec</span><span class="ph done">grill</span><span class="ph done">plan</span><span class="ph now">implement</span><span class="ph">verify</span>
+        </div>
+        <div class="s-meta" data-repo="nabqazi/agentic-sdlc">
+          <span>VISIBILITY <b>private</b></span><span>STACK <b>skills · MCP · CI gates</b></span><span>HITL <b>blocking</b></span>
+        </div>
+        <div class="s-foot">
+          <a class="s-link" href="https://github.com/nabqazi/agentic-sdlc" target="_blank" rel="noopener">github.com/nabqazi/agentic-sdlc <span class="ar">↗</span></a>
+          <span class="badge">access on request</span>
+        </div>
+      </article>
+
+      <!-- logistics-platform -->
+      <article class="session rv">
+        <div class="s-top">
+          <span class="s-name"><span class="tilde">~/</span>logistics-platform</span>
+          <span class="badge live">● in build</span>
+        </div>
+        <p class="s-desc">An <b>event-driven reference platform for GCC-scale logistics</b>. Bounded contexts modelled with DDD, CQRS with custom SAGA orchestration, carrier and marketplace adapters, and customs-compliance flows (ZATCA, GCC) — the distilled architecture behind a 3PL/4PL platform doing tens of thousands of orders a day.</p>
+        <div class="pipe" aria-label="Pipeline phase: verify">
+          <span class="ph done">spec</span><span class="ph done">grill</span><span class="ph done">plan</span><span class="ph done">implement</span><span class="ph now">verify</span>
+        </div>
+        <div class="s-meta" data-repo="nabqazi/logistics-platform">
+          <span>VISIBILITY <b>private</b></span><span>STACK <b>.NET 8 · Azure · events</b></span><span>SCALE <b>25–50K/day pattern</b></span>
+        </div>
+        <div class="s-foot">
+          <a class="s-link" href="https://github.com/nabqazi/logistics-platform" target="_blank" rel="noopener">github.com/nabqazi/logistics-platform <span class="ar">↗</span></a>
+          <span class="badge">access on request</span>
+        </div>
+      </article>
+
+      <!-- public proof: fde-enterprise-agentic-ai -->
+      <article class="session minor rv">
+        <div style="flex:1">
+          <div class="s-top" style="margin-bottom:10px">
+            <span class="s-name"><span class="tilde">~/</span>fde-enterprise-agentic-ai</span>
+            <span class="badge pub">public — read the trail</span>
+          </div>
+          <p class="s-desc">A <b>30-minute discipline trail</b>, published in full: charter, ADRs, gap register, spec, anti-hallucination handoff, HITL review log, and a working Claude-powered review app. Small artifact on purpose — <b>the methodology is the point</b>.</p>
+        </div>
+        <a class="s-link" href="https://github.com/nabqazi/fde-enterprise-agentic-ai" target="_blank" rel="noopener" style="white-space:nowrap">open repo <span class="ar">↗</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 02 · SHIPPED AT SCALE ======================= -->
+<section id="shipped" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="idx">02</span> shipped at scale — verified in production</p>
+    <h2 class="rv">Products people actually used.</h2>
+    <p class="lede rv">Live sites and originals fade; the engineering doesn't. Each interface below is a <strong>hand-built reconstruction</strong> of the product as it shipped — with a link to the live site or its archived snapshot.</p>
+
+    <div class="ships">
+
+      <!-- ============ CRICINGIF ============ -->
+      <article class="ship rv">
+        <div class="ship-info">
+          <p class="num">SHIP 01 / 2016 → 2021</p>
+          <h3>CricInGif</h3>
+          <p class="role-line">First engineer → CTO</p>
+          <p>Ball-by-ball live cricket — scores, clips and highlights, fast enough that fans saw the wicket before the TV replay. Official digital clips partner for the <b style="color:var(--bone)">ICC Cricket World Cup 2019</b>. I joined as the first engineer and left as CTO, having rebuilt it for national-scale match days.</p>
+          <div class="ship-stats">
+            <div class="st"><b>5K→100K+</b><span>concurrent / min</span></div>
+            <div class="st"><b>30ms</b><span>p50 latency</span></div>
+            <div class="st"><b>$35K→$5K</b><span>cloud / season</span></div>
+          </div>
+          <div class="ship-links">
+            <a href="https://www.cricingif.com" target="_blank" rel="noopener">live site ↗</a>
+            <a href="https://web.archive.org/web/2019/https://www.cricingif.com" target="_blank" rel="noopener">cached snapshot · wayback ↗</a>
+          </div>
+        </div>
+        <div class="frame">
+          <div class="frame-bar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="url"><span class="lock">●</span>&nbsp;cricingif.com/live</span>
+            <span class="cache">reconstruction</span>
+          </div>
+          <div class="shot cig">
+            <div class="cig-nav">
+              <span class="cig-logo">Cricin<span>Gif</span></span>
+              <span class="cig-tabs"><b>LIVE</b> SERIES CLIPS STATS</span>
+              <span class="cig-live">LIVE</span>
+            </div>
+            <div class="cig-match">
+              <div class="cig-row">
+                <span class="cig-team"><span class="cig-flag" style="background:#1B5E20;color:#fff">PAK</span>Pakistan</span>
+                <span class="cig-score" id="cigscore">186<small>/4 · 17.3 ov</small></span>
+              </div>
+              <div class="cig-status" id="cigstatus">Babar Azam on strike · needs 22 off 15 · RRR 8.8</div>
+              <div class="cig-balls" id="cigballs">
+                <i>1</i><i class="four">4</i><i>·</i><i class="six">6</i><i class="w">W</i><i>2</i><i class="cur">1</i>
+              </div>
+            </div>
+            <div class="cig-clip">
+              <span class="cig-play">▶</span>
+              <span><span class="t">Shaheen removes the opener — full, fast, gone</span><br><span class="s">ball 9.2 · auto-clip · 0:14</span></span>
+            </div>
+            <span class="recon-note">CSS reconstruction</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ SUPERFANDOM ============ -->
+      <article class="ship rv">
+        <div class="ship-info">
+          <p class="num">SHIP 02 / 2021 → 2022</p>
+          <h3>Superfandom</h3>
+          <p class="role-line">Founding engineering · Rare Sense Inc.</p><!-- EDIT: confirm exact role/title -->
+          <p>The "OpenSea for fan engagement" — a marketplace where creators sold <b style="color:var(--bone)">experience NFTs</b>: one-on-ones, collabs, VIP access. Minted on Stacks and secured by Bitcoin, with creator storefronts and launch rosters spanning Hollywood, Bollywood and K-pop.</p>
+          <div class="ship-stats">
+            <div class="st"><b>BTC-secured</b><span>via Stacks smart contracts</span></div>
+            <div class="st"><b>0→1</b><span>marketplace build</span></div>
+            <div class="st"><b>3 regions</b><span>creator roster at launch</span></div>
+          </div>
+          <div class="ship-links">
+            <a href="https://web.archive.org/web/2022/https://superfandom.io" target="_blank" rel="noopener">cached snapshot · wayback ↗</a>
+            <a href="https://www.globenewswire.com/news-release/2021/12/15/2352253/0/en/NFT-Platform-Superfandom-Is-Launching-with-One-of-the-Largest-Line-Ups-of-Celebrities.html" target="_blank" rel="noopener">press · launch ↗</a>
+          </div>
+        </div>
+        <div class="frame">
+          <div class="frame-bar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="url"><span class="lock">●</span>&nbsp;superfandom.io/storefront</span>
+            <span class="cache">archived · 2022</span>
+          </div>
+          <div class="shot sfd">
+            <div class="sfd-nav">
+              <span class="sfd-logo">SUPER<span>FANDOM</span></span>
+              <span class="sfd-pill">SECURED BY BITCOIN</span>
+            </div>
+            <div class="sfd-grid">
+              <div class="sfd-card">
+                <div class="sfd-avatar"></div>
+                <div class="nm">Creator Storefront</div>
+                <div class="hd">VERIFIED · 12.4K SUPERFANS</div>
+                <p class="sfd-exp">1-on-1 video hangout · 30 min<br>+ signed digital collectible</p>
+                <div class="sfd-buy">
+                  <span class="sfd-price">0.024 BTC</span>
+                  <span class="sfd-btn">CLAIM PASS</span>
+                </div>
+              </div>
+              <div class="sfd-side">
+                <div class="sfd-mini"><div class="k">Drop</div><div class="v">VIP Meetup · <em>7 left</em></div></div>
+                <div class="sfd-mini"><div class="k">Drop</div><div class="v">Mentor Session · <em>sold out</em></div></div>
+                <div class="sfd-chain"><i></i> minted on Stacks · settled on Bitcoin</div>
+              </div>
+            </div>
+            <span class="recon-note">CSS reconstruction</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ THEUPSIDESPACE ============ -->
+      <article class="ship rv">
+        <div class="ship-info">
+          <p class="num">SHIP 03 / 2022 → 2023</p>
+          <h3>TheUpsideSpace</h3>
+          <p class="role-line">Platform engineering · launch build</p><!-- EDIT: confirm exact role/title -->
+          <p>A <b style="color:var(--bone)">curator-led digital art marketplace</b> spotlighting artists from Southeast Asia, South Asia and the Middle East. Launched in Dubai, December 2022 — wallet-native for crypto collectors, card-friendly for everyone else, with curated drops instead of an open firehose.</p>
+          <div class="ship-stats">
+            <div class="st"><b>Curator-led</b><span>exhibition model</span></div>
+            <div class="st"><b>Fiat + crypto</b><span>dual checkout rails</span></div>
+            <div class="st"><b>3 regions</b><span>SEA · South Asia · MENA</span></div>
+          </div>
+          <div class="ship-links">
+            <a href="https://theupsidespace.com" target="_blank" rel="noopener">site ↗</a>
+            <a href="https://web.archive.org/web/2023/https://theupsidespace.com" target="_blank" rel="noopener">cached snapshot · wayback ↗</a>
+          </div>
+        </div>
+        <div class="frame">
+          <div class="frame-bar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="url"><span class="lock">●</span>&nbsp;theupsidespace.com/exhibitions</span>
+            <span class="cache">archived · 2023</span>
+          </div>
+          <div class="shot tus">
+            <div class="tus-nav">
+              <span class="tus-logo">The<b>Upside</b>Space</span>
+              <span class="tus-tabs"><b>Exhibitions</b> Artists Curators</span>
+            </div>
+            <div class="tus-gallery">
+              <div class="tus-art">
+                <div class="tus-canvas tus-c1"></div>
+                <div class="ti">Monsoon Frequencies</div>
+                <div class="au">Curated drop · 1/1</div>
+                <div class="pr"><span class="eth">0.8 ETH</span><span class="bid">Collect</span></div>
+              </div>
+              <div class="tus-art">
+                <div class="tus-canvas tus-c2"></div>
+                <div class="ti">Indigo Hour</div>
+                <div class="au">Edition of 10</div>
+                <div class="pr"><span class="eth">0.25 ETH</span><span class="bid">Collect</span></div>
+              </div>
+              <div class="tus-art">
+                <div class="tus-canvas tus-c3"></div>
+                <div class="ti">Gilt &amp; Static</div>
+                <div class="au">Curated drop · 1/1</div>
+                <div class="pr"><span class="eth">1.2 ETH</span><span class="bid">Collect</span></div>
+              </div>
+            </div>
+            <div class="tus-strip">SEA · South Asia · Middle East</div>
+            <span class="recon-note" style="color:rgba(21,21,26,.4)">CSS reconstruction</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 03 · THE CRAFT (paper) ======================= -->
+<section class="paper" id="craft">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="idx">03</span> how I work — human-reviewed</p>
+    <h2 class="rv">Context is the craft.</h2>
+    <div class="paper-grid">
+      <div class="craft rv">
+        <p><span class="drop">A</span>gents amplify whatever you bring them. Bring vague intent and they produce a plausible version of the wrong thing, very efficiently. Bring a clean specification, curated context and a verification loop, and they become a serious force multiplier. I've spent the last years learning that the leverage isn't in clever prompts — it's in <em>everything that surrounds the keystroke</em>.</p>
+        <p>So I work the same loop whether the implementer is a senior engineer, a graduate, or a coding agent: write the spec, grill it until the hidden assumptions surface, plan before a line is written, implement in bounded steps, and refuse to call anything done until it passes objective gates <em>and</em> a human reads the diff against the original intent.</p>
+        <p>That discipline came from production, not theory: live cricket where a slow scoreboard is a broken product, fintech where a double-charge is a headline, logistics where a customs rejection has to unwind cleanly across half a dozen services. Systems fail in recognisable shapes. The craft is building the scaffolding that catches them early — for people and for agents alike.</p>
+        <blockquote class="pullq">
+          Invest in the scaffolding around the agent, not in clever prompts. The agent is fast at the keyboard. The leverage is everywhere else.
+          <cite>— field note, agentic-sdlc</cite>
+        </blockquote>
+      </div>
+      <div class="rv">
+        <div class="spec">
+          <div class="spec-head">
+            <span class="t">delivery-loop.spec · v3</span>
+            <span class="stamp">HITL gate · passed ✓</span>
+          </div>
+          <div class="spec-body">
+            <div class="step">
+              <span class="n">S-1</span>
+              <span class="nm">Spec<span class="ds">Turn intent into behaviour, edge cases, non-goals and acceptance criteria.</span></span>
+              <span class="chk">✓ locked</span>
+            </div>
+            <div class="step">
+              <span class="n">S-2</span>
+              <span class="nm">Grill<span class="ds">Interview the plan. Surface implicit decisions while they're cheap to change.</span></span>
+              <span class="chk">✓ locked</span>
+            </div>
+            <div class="step">
+              <span class="n">S-3</span>
+              <span class="nm">Plan<span class="ds">Files to change, order of operations, tests, definition of done.</span></span>
+              <span class="chk">✓ locked</span>
+            </div>
+            <div class="step">
+              <span class="n">S-4</span>
+              <span class="nm">Implement<span class="ds">Bounded phases, never open-ended runs across the codebase.</span></span>
+              <span class="chk">✓ locked</span>
+            </div>
+            <div class="step">
+              <span class="n">S-5</span>
+              <span class="nm">Verify<span class="ds">Typecheck, tests, structured review — then a human diff against intent.</span></span>
+              <span class="chk">✓ locked</span>
+            </div>
+          </div>
+        </div>
+        <div class="gaps">
+          <p class="t">gaps register — open, with revisit triggers</p>
+          <ul>
+            <li><b>P1</b> Multi-agent eval harness — revisit at first regression that review misses.</li>
+            <li><b>P1</b> Polyglot agent skills beyond .NET/TS — revisit at first cross-stack engagement.</li>
+            <li><b>P2</b> Telemetry on suggestion-acceptance rate — revisit once team adoption begins.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 04 · SYSTEMS LEDGER ======================= -->
+<section id="ledger">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="idx">04</span> systems ledger — numbers that survived production</p>
+    <h2 class="rv">Fourteen years, audited.</h2>
+
+    <div class="ledger-grid rv">
+      <div class="cell"><b>100K<span class="u">+</span></b><span>concurrent users / min · CricInGif, from a 5K baseline</span></div>
+      <div class="cell"><b>99.9<span class="u">%</span></b><span>SLA at 25–50K orders / day · GCC 3PL/4PL logistics</span></div>
+      <div class="cell"><b>AED 25M<span class="u">+</span></b><span>processed across 200K+ transactions · PayNest fintech</span></div>
+      <div class="cell"><b>86<span class="u">%</span></b><span>cloud cost cut ($35K → $5K / season) via K8s autoscaling</span></div>
+      <div class="cell"><b>30<span class="u">+</span></b><span>engineers led across 5 countries · coached into lead &amp; director roles</span></div>
+      <div class="cell"><b>0<span class="u">→</span>1</b><span>repeat first-engineer on ventures that shipped · APICTA 2017 winner</span></div>
+    </div>
+
+    <div class="stack rv">
+      <div>
+        <h4>Runtime</h4>
+        <div class="chips"><span class="chip">.NET 8</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">Next.js</span><span class="chip">React</span></div>
+      </div>
+      <div>
+        <h4>Cloud &amp; Data</h4>
+        <div class="chips"><span class="chip">Azure Event Hub</span><span class="chip">Cosmos DB</span><span class="chip">ADX / KQL</span><span class="chip">AKS</span><span class="chip">Service Bus</span><span class="chip">AWS</span><span class="chip">Redis</span><span class="chip">Kubernetes</span></div>
+      </div>
+      <div>
+        <h4>AI Systems</h4>
+        <div class="chips"><span class="chip">LangChain</span><span class="chip">Pinecone · RAG</span><span class="chip">MCP servers</span><span class="chip">domain-scoped agents</span><span class="chip">LLM observability</span><span class="chip">AI governance</span></div>
+      </div>
+      <div>
+        <h4>Patterns</h4>
+        <div class="chips"><span class="chip">Event-driven</span><span class="chip">DDD</span><span class="chip">CQRS</span><span class="chip">custom SAGA</span><span class="chip">Strangler Fig</span><span class="chip">Avro registry</span><span class="chip">composable commerce</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 05 · CONTACT ======================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="idx">05</span> open a session</p>
+    <h2 class="rv">Bring me a system<br>that has to hold.</h2>
+    <p class="lede rv">First engineer, rescue lead, or the architect who makes your AI initiative shippable — I've been hired for all three. Currently open to staff/principal platform &amp; AI engineering roles, UAE or remote.</p>
+    <div class="prompt rv"><span class="ps1">nabeel@dxb</span>:~$ <span class="cmd">connect --channel linkedin --topic "your hardest system"</span> <span class="caret"></span></div>
+    <div class="contact-cta rv">
+      <a class="btn solid" href="https://www.linkedin.com/in/nabeelmuneer" target="_blank" rel="noopener">Message on LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/nabqazi" target="_blank" rel="noopener">github.com/nabqazi ↗</a>
+      <!-- EDIT: drop your CV file next to this page and uncomment -->
+      <!-- <a class="btn" href="Nabeel-Muneer-CV.pdf" download>Download CV ↓</a> -->
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="colo">Designed as a context window — curated signal, verification gates, human review. Drafted with an AI pair-engineer; <b style="color:var(--dim)">a human grilled every line.</b></p>
+    <p>© 2026 Nabeel Muneer · Dubai, UAE · <a href="#top">back to top ↑</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- live Gulf Standard Time clock ---- */
+  var clock = document.getElementById('clock');
+  function tick(){
+    try{
+      var t = new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Dubai',hour12:false});
+      clock.textContent = t + ' GST';
+    }catch(e){ clock.textContent = new Date().toLocaleTimeString('en-GB',{hour12:false}); }
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---- boot log typing sequence ---- */
+  var lines = document.querySelectorAll('#bootlog .boot-line');
+  if(reduced){
+    lines.forEach(function(l){ l.classList.add('show'); });
+  } else {
+    lines.forEach(function(l,i){
+      setTimeout(function(){ l.classList.add('show'); }, 420 + i*430);
+    });
+  }
+
+  /* ---- duplicate gates track for seamless loop ---- */
+  var track = document.getElementById('gatestrack');
+  if(track && !reduced){ track.innerHTML += track.innerHTML; }
+
+  /* ---- scroll reveals ---- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  /* ---- CricInGif reconstruction: ambient over simulation ---- */
+  if(!reduced){
+    var score=186, wk=4, balls=105; /* 17.3 overs */
+    var scoreEl=document.getElementById('cigscore');
+    var statusEl=document.getElementById('cigstatus');
+    var ballsEl=document.getElementById('cigballs');
+    var outcomes=[
+      {t:'1', c:'', r:1},{t:'·', c:'', r:0},{t:'4', c:'four', r:4},
+      {t:'2', c:'', r:2},{t:'6', c:'six', r:6},{t:'1', c:'', r:1},{t:'·', c:'', r:0}
+    ];
+    var lines2=['Babar Azam on strike · timing it beautifully','Crowd on its feet at the death overs','Shaheen into the attack · slip in place','Dot ball — pressure building','Short boundary targeted square of the wicket'];
+    setInterval(function(){
+      var o = outcomes[Math.floor(Math.random()*outcomes.length)];
+      score += o.r; balls += 1;
+      var ov = Math.floor(balls/6)+'.'+(balls%6);
+      if(balls>=120){score=186;wk=4;balls=105;}
+      scoreEl.innerHTML = score+'<small>/'+wk+' · '+ov+' ov</small>';
+      var i=document.createElement('i');
+      i.textContent=o.t; if(o.c) i.className=o.c;
+      var prev=ballsEl.querySelector('.cur'); if(prev) prev.classList.remove('cur');
+      i.classList.add('cur');
+      ballsEl.appendChild(i);
+      while(ballsEl.children.length>7) ballsEl.removeChild(ballsEl.firstChild);
+      if(Math.random()<.4) statusEl.textContent = lines2[Math.floor(Math.random()*lines2.length)];
+    }, 2600);
+  }
+
+  /* ---- progressive enhancement: live GitHub repo metadata ----
+     Private repos 404 without auth — the designed static state stands.
+     When a repo is public (e.g. fde-enterprise-agentic-ai goes live),
+     stars/updated date appear automatically on deployment. ---- */
+  document.querySelectorAll('[data-repo]').forEach(function(meta){
+    fetch('https://api.github.com/repos/'+meta.getAttribute('data-repo'))
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d) return;
+        var s=document.createElement('span');
+        s.innerHTML='SYNC <b>'+new Date(d.pushed_at).toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+'</b>';
+        meta.appendChild(s);
+      }).catch(function(){});
+  });
+})();
+</script>
+</body>
+</html>
